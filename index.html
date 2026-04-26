@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Guardian Pro | Hybrid CNN-ResNet Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="bg-particles" id="bgParticles"></div>
+    
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+        
+        <!-- ========== HEADER ========== -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <span class="logo-text">DeepFake <span class="logo-highlight">Guardian</span></span>
+                </div>
+                
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active" data-page="home" onclick="navigateTo('home')">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="nav-link" data-page="image" onclick="navigateTo('upload', 'image')">
+                        <i class="fas fa-image"></i> Image Detection
+                    </a>
+                    <a href="#" class="nav-link" data-page="video" onclick="navigateTo('upload', 'video')">
+                        <i class="fas fa-video"></i> Video Detection
+                    </a>
+                    <a href="#" class="nav-link" data-page="settings" onclick="navigateTo('settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="btn-icon" id="notificationBtn" title="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff&size=40" alt="User">
+                    </div>
+                    <button class="btn-mobile-menu" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#" onclick="navigateTo('home'); toggleMobileMenu();">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="#" onclick="navigateTo('upload', 'image'); toggleMobileMenu();">
+                <i class="fas fa-image"></i> Image Detection
+            </a>
+            <a href="#" onclick="navigateTo('upload', 'video'); toggleMobileMenu();">
+                <i class="fas fa-video"></i> Video Detection
+            </a>
+            <a href="#" onclick="navigateTo('settings'); toggleMobileMenu();">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+        </div>
+        
+        <!-- ========== MAIN CONTENT ========== -->
+        <main class="main-content">
+            
+            <!-- PAGE: HOME -->
+            <section class="page active" id="page-home">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            <i class="fas fa-microchip"></i>
+                            <span>Hybrid CNN + ResNet50 Architecture</span>
+                        </div>
+                        
+                        <h1 class="hero-title">
+                            Detect <span class="gradient-text">DeepFakes</span> with<br>AI-Powered Precision
+                        </h1>
+                        
+                        <p class="hero-description">
+                            Our advanced hybrid CNN-ResNet framework analyzes images and videos 
+                            to detect AI-generated content, face swaps, and video forgeries with 99.7% accuracy.
+                        </p>
+                        
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" onclick="navigateTo('upload', 'image')">
+                                <i class="fas fa-image"></i> Detect Image
+                            </button>
+                            <button class="btn btn-secondary" onclick="navigateTo('upload', 'video')">
+                                <i class="fas fa-video"></i> Detect Video
+                            </button>
+                        </div>
+                        
+                        <div class="hero-stats">
+                            <div class="h-stat">
+                                <span class="hs-number">99.7%</span>
+                                <span class="hs-label">Accuracy Rate</span>
+                            </div>
+                            <div class="h-stat">
+                                <span class="hs-number">1M+</span>
+                                <span class="hs-label">Samples Trained</span>
+                            </div>
+                            <div class="h-stat">
+                                <span class="hs-number">0.3s</span>
+                                <span class="hs-label">Avg. Detection Time</span>
+                            </div>
+                            <div class="h-stat">
+                                <span class="hs-number">50K+</span>
+                                <span class="hs-label">Active Users</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <div class="visual-container">
+                            <div class="visual-ring ring-1"></div>
+                            <div class="visual-ring ring-2"></div>
+                            <div class="visual-ring ring-3"></div>
+                            <div class="visual-core">
+                                <i class="fas fa-shield-virus"></i>
+                            </div>
+                            <div class="visual-scan"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Features Section -->
+                <div class="features-section">
+                    <h2 class="section-title">Why Choose <span class="gradient-text">DeepFake Guardian?</span></h2>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>Hybrid CNN-ResNet</h3>
+                            <p>Combines Convolutional Neural Networks with ResNet50 for superior feature extraction and classification</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Real-Time Processing</h3>
+                            <p>Lightning-fast analysis with GPU acceleration for instant detection results</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-fingerprint"></i>
+                            </div>
+                            <h3>GAN Artifact Detection</h3>
+                            <p>Identifies subtle artifacts left by generative adversarial networks</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Detailed Reports</h3>
+                            <p>Comprehensive forensic analysis with confidence scores and metrics</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3>Privacy First</h3>
+                            <p>All processing done locally - your files never leave your device</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="fc-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3>Continuous Updates</h3>
+                            <p>Model regularly updated to detect latest deepfake techniques</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PAGE: UPLOAD -->
+            <section class="page" id="page-upload">
+                <div class="upload-container">
+                    <h2 class="section-title">
+                        <span id="uploadTitle">Upload for Detection</span>
+                    </h2>
+                    <p class="section-desc">Choose your detection mode and upload your file</p>
+                    
+                    <div class="upload-modes" id="uploadModes">
+                        <div class="upload-card" id="imageCard" onclick="selectUploadMode('image')">
+                            <div class="uc-icon">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h3>Image Detection</h3>
+                            <p>Detect manipulation in images</p>
+                            <span class="uc-badge">JPG, PNG, WEBP</span>
+                            <button class="btn btn-outline">Select</button>
+                        </div>
+                        
+                        <div class="upload-card" id="videoCard" onclick="selectUploadMode('video')">
+                            <div class="uc-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3>Video Detection</h3>
+                            <p>Detect video forgeries</p>
+                            <span class="uc-badge">MP4, AVI, MOV</span>
+                            <button class="btn btn-outline">Select</button>
+                        </div>
+                    </div>
+                    
+                    <input type="file" id="fileInput" hidden accept="image/*,video/*" onchange="handleFileSelect(event)">
+                    
+                    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click or drag & drop file here</p>
+                        <span id="uploadModeHint">Select a mode first</span>
+                    </div>
+                    
+                    <div class="preview-panel" id="previewPanel" style="display:none;">
+                        <div class="preview-header">
+                            <h4><i class="fas fa-file-alt"></i> Selected File</h4>
+                            <button class="btn-icon-sm" onclick="clearFile()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="preview-content" id="previewContent"></div>
+                        <div class="preview-info">
+                            <span id="previewFileName"></span>
+                            <span id="previewFileSize"></span>
+                        </div>
+                        <button class="btn btn-analyze" onclick="startAnalysis()">
+                            <i class="fas fa-microscope"></i> Run DeepFake Analysis
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PAGE: RESULTS -->
+            <section class="page" id="page-results">
+                <div class="results-container">
+                    <h2 class="section-title">Analysis <span class="gradient-text">Results</span></h2>
+                    
+                    <!-- Loading Screen -->
+                    <div class="loading-screen" id="loadingScreen">
+                        <div class="scanner">
+                            <div class="scanner-box">
+                                <div class="scanner-beam"></div>
+                            </div>
+                            <p class="scanner-text">Analyzing with Hybrid CNN-ResNet50...</p>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-track">
+                                <div class="progress-fill" id="analysisProgress"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                        <div class="analysis-steps">
+                            <div class="a-step" id="step1">
+                                <i class="fas fa-spinner fa-spin"></i> Preprocessing input...
+                            </div>
+                            <div class="a-step" id="step2">
+                                <i class="far fa-circle"></i> CNN feature extraction...
+                            </div>
+                            <div class="a-step" id="step3">
+                                <i class="far fa-circle"></i> ResNet50 validation...
+                            </div>
+                            <div class="a-step" id="step4">
+                                <i class="far fa-circle"></i> Generating prediction...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Display -->
+                    <div class="results-panel" id="resultsPanel" style="display:none;">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <div class="verdict-icon" id="verdictIcon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h2 class="verdict-text" id="verdictText">AUTHENTIC</h2>
+                                <p class="verdict-subtitle" id="verdictSubtitle">No deepfake manipulation detected</p>
+                            </div>
+                            
+                            <div class="confidence-section">
+                                <div class="conf-header">
+                                    <span>Confidence Score</span>
+                                    <span id="confValue">98.5%</span>
+                                </div>
+                                <div class="conf-bar">
+                                    <div class="conf-fill" id="confBar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metrics-row">
+                                <div class="metric-box">
+                                    <span class="metric-value" id="accuracyVal">98.7%</span>
+                                    <span class="metric-label">Accuracy</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-value" id="precisionVal">97.2%</span>
+                                    <span class="metric-label">Precision</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-value" id="recallVal">96.8%</span>
+                                    <span class="metric-label">Recall</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="metric-value" id="f1Val">97.0%</span>
+                                    <span class="metric-label">F1 Score</span>
+                                </div>
+                            </div>
+                            
+                            <div class="forensic-section">
+                                <h4><i class="fas fa-search"></i> Forensic Analysis</h4>
+                                <div class="forensic-item">
+                                    <span>Face Manipulation</span>
+                                    <div class="fi-bar"><div class="fi-fill" id="fi1"></div></div>
+                                    <span class="fi-val" id="fiVal1">2%</span>
+                                </div>
+                                <div class="forensic-item">
+                                    <span>Visual Artifacts</span>
+                                    <div class="fi-bar"><div class="fi-fill" id="fi2"></div></div>
+                                    <span class="fi-val" id="fiVal2">5%</span>
+                                </div>
+                                <div class="forensic-item">
+                                    <span>Temporal Inconsistency</span>
+                                    <div class="fi-bar"><div class="fi-fill" id="fi3"></div></div>
+                                    <span class="fi-val" id="fiVal3">1%</span>
+                                </div>
+                                <div class="forensic-item">
+                                    <span>GAN Artifacts</span>
+                                    <div class="fi-bar"><div class="fi-fill" id="fi4"></div></div>
+                                    <span class="fi-val" id="fiVal4">3%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="result-actions">
+                                <button class="btn btn-primary" onclick="newAnalysis()">
+                                    <i class="fas fa-redo"></i> New Analysis
+                                </button>
+                                <button class="btn btn-outline" onclick="downloadReport()">
+                                    <i class="fas fa-download"></i> Download Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PAGE: SETTINGS -->
+            <section class="page" id="page-settings">
+                <div class="settings-container">
+                    <h2 class="section-title"><span class="gradient-text">Settings</span></h2>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h4><i class="fas fa-sliders-h"></i> Detection Sensitivity</h4>
+                            <div class="setting-control">
+                                <input type="range" min="1" max="100" value="75" class="range-slider" id="sensitivity">
+                                <span id="sensitivityValue">75%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-microchip"></i> Processing Mode</h4>
+                            <div class="setting-options">
+                                <button class="btn-option active" onclick="selectOption(this, 'cpu')">CPU</button>
+                                <button class="btn-option" onclick="selectOption(this, 'gpu')">GPU</button>
+                                <button class="btn-option" onclick="selectOption(this, 'auto')">Auto</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-database"></i> Model Version</h4>
+                            <select class="setting-select">
+                                <option>CNN-ResNet50 v3.2 (Latest)</option>
+                                <option>CNN-ResNet50 v3.1</option>
+                                <option>CNN-ResNet50 v3.0</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-toggle-on"></i> Auto-Save Reports</h4>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+        
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h4>DeepFake Guardian</h4>
+                    <p>Advanced AI-powered deepfake detection using Hybrid CNN-ResNet architecture.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="navigateTo('home')">Home</a>
+                    <a href="#" onclick="navigateTo('upload', 'image')">Image Detection</a>
+                    <a href="#" onclick="navigateTo('upload', 'video')">Video Detection</a>
+                    <a href="#" onclick="navigateTo('settings')">Settings</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Research Paper</a>
+                    <a href="#">GitHub</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 DeepFake Guardian Pro. All rights reserved.</p>
+                <p>Powered by Hybrid CNN + ResNet50 Architecture</p>
+            </div>
+        </footer>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
